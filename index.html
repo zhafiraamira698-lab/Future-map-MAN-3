@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerNavigator — Eksplorasi Jurusan & Profesi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen overflow-x-hidden flex flex-col justify-between selection:bg-[#628ECB] selection:text-white">
+
+  <main class="max-w-5xl w-full mx-auto px-4 py-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+    <section class="lg:col-span-5 denim-card rounded-2xl p-4 sm:p-5">
+      <div class="mb-4 pb-3 border-b border-[#B1C9EF]">
+        <h2 class="text-sm font-bold text-[#395886] uppercase tracking-wider">Data Profil Siswa</h2>
+      </div>
+
+      <form id="profilForm" onsubmit="prosesRekomendasi(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-[#395886] mb-1.5">Nama Lengkap</label>
+          <input
+            type="text"
+            id="namaInput"
+            required
+            placeholder="Contoh: Amira Zhafira"
+            class="w-full bg-white border border-[#B1C9EF] rounded-xl px-3.5 py-3 text-base sm:text-sm text-[#395886] placeholder-[#8AAEE0] focus:outline-none focus:border-[#628ECB] focus:ring-2 focus:ring-[#D5DEEF] transition"
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-[#395886] mb-1.5">Kelas (MAN 3 Sleman)</label>
+          <select
+            id="kelasInput"
+            required
+            class="w-full bg-white border border-[#B1C9EF] rounded-xl px-3.5 py-3 text-base sm:text-sm text-[#395886] focus:outline-none focus:border-[#628ECB] focus:ring-2 focus:ring-[#D5DEEF] transition">
+            <option value="" disabled selected>-- Pilih Kelas --</option>
+            <option value="X">X</option>
+            <option value="XI">XI</option>
+            <option value="XII">XII</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-[#395886] mb-1.5">Keminatan, Hobi & Mapel Favorit</label>
+          <textarea
+            id="minatInput"
+            rows="3"
+            required
+            placeholder="Ceritakan hobi, mapel favorit, atau hal yang paling kamu sukai..."
+            class="w-full bg-white border border-[#B1C9EF] rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-[#395886] placeholder-[#8AAEE0] focus:outline-none focus:border-[#628ECB] focus:ring-2 focus:ring-[#D5DEEF] transition resize-none"
+          ></textarea>
+        </div>
+
+        <div class="p-3 rounded-xl bg-[#F0F3FA] border border-[#D5DEEF] text-[11px] text-[#628ECB] leading-relaxed">
+          Jangan masukkan data pribadi seperti NIK, nomor HP, atau alamat rumah. Hasil akhir hanyalah rekomendasi jurusan yang dianalisis dari hal terkait individu.
+        </div>
+
+        <button
+          type="submit"
+          id="submitBtn"
+          class="w-full denim-accent text-white font-semibold text-base sm:text-sm py-3.5 sm:py-3 rounded-xl shadow-sm cursor-pointer">
+          Submit
+        </button>
+      </form>
+    </section>
+
+    <section class="lg:col-span-7 denim-card rounded-2xl p-4 sm:p-5 min-h-[220px] sm:min-h-[380px]">
+      <div class="flex items-center justify-between mb-4 pb-3 border-b border-[#B1C9EF]">
+        <h2 class="text-sm font-bold text-[#395886]">Rekomendasi Jurusan & Profesi</h2>
+      </div>
+
+      <div id="awalBox" class="text-center py-8 sm:py-12 px-4">
+        <p class="text-sm font-semibold text-[#395886]">Belum ada data yang dikirim</p>
+        <p class="text-xs text-[#628ECB] mt-1 max-w-sm mx-auto">
+          Isi lebih dulu profil siswa, lalu tekan <strong class="text-[#395886]">Submit</strong>.
+        </p>
+      </div>
+
+      <div id="loadingBox" class="hidden text-center py-8 sm:py-12 px-4">
+        <div class="w-9 h-9 border-4 border-[#D5DEEF] border-t-[#628ECB] rounded-full animate-spin mx-auto mb-3"></div>
+        <p class="text-xs font-medium text-[#628ECB]">Sedang menganalisis rekomendasi jurusan yang paling pas buat kamu...</p>
+      </div>
+
+      <div id="hasilBox" class="hidden ai-response text-sm"></div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-[#B1C9EF] bg-[#F0F3FA]/90 py-3 px-4 text-center text-[11px] text-[#628ECB]">
+    UNIDA Gontor &times; MAN 3 Sleman
+  </footer>
+
+  <script>
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getInisial(nama) {
+      const bersih = String(nama || "").trim();
+      if (!bersih) return "KN";
+      const bagian = bersih.split(/\s+/);
+      if (bagian.length === 1) return bagian[0].slice(0, 2).toUpperCase();
+      return (bagian[0][0] + bagian[bagian.length - 1][0]).toUpperCase();
+    }
+
+    function formatInline(text) {
+      return text.replace(/\*\*(.*?)\*\*/g, "<strong class='font-bold text-[#395886]'>$1</strong>");
+    }
+
+    function formatMarkdown(text, profil) {
+      const cleanText = String(text || "")
+        .replace(/\r\n/g, "\n")
+        .replace(/^---$/gim, "")
+        .trim();
+
+      const inisial = escapeHtml(getInisial(profil.nama));
+      const sapaanLucu = "Halo kapten masa depan,";
+
+      const headerBanner = `
+        <div class="rounded-2xl bg-gradient-to-r from-[#F0F3FA] via-[#FFFFFF] to-[#D5DEEF] border border-[#B1C9EF] p-4 mb-4 shadow-sm">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#395886] to-[#628ECB] text-white font-bold text-sm flex items-center justify-center shrink-0 border-2 border-white shadow">
+                ${inisial}
+              </div>
+              <div class="min-w-0">
+                <p class="text-xs font-medium text-[#628ECB] leading-tight">${sapaanLucu}</p>
+                <p class="text-lg sm:text-xl font-bold text-[#395886] leading-snug truncate">${escapeHtml(profil.nama)}</p>
+              </div>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-white/90 border border-[#B1C9EF] flex items-center justify-center shrink-0 text-[#395886] shadow-xs" title="Radar Jurusan Aktif">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-[#B1C9EF]/70 text-xs text-[#395886] leading-relaxed">
+            <span class="font-semibold">${escapeHtml(profil.kelas)} MAN 3 Sleman</span>
+            <span class="text-[#628ECB] mx-1.5">•</span>
+            <span class="text-[#628ECB]">Vibe & minat kamu:</span>
+            <span class="italic font-medium text-[#395886]">${escapeHtml(profil.minat)}</span>
+          </div>
+        </div>
+      `;
+
+      const lines = cleanText.split("\n");
+      const cards = [];
+      let current = null;
+      let catatanText = "";
+
+      function pushCurrent() {
+        if (!current) return;
+        const alasanHtml = current.alasan
+          ? `<p class="text-[#395886] leading-relaxed mb-2"><strong class="font-bold text-[#395886]">Alasan cocok:</strong> ${formatInline(current.alasan)}</p>`
+          : "";
+        const profesiHtml = current.profesi
+          ? `<p class="text-[#395886] leading-relaxed"><strong class="font-bold text-[#395886]">Profesi yang bisa didapat:</strong> ${formatInline(current.profesi)}</p>`
+          : "";
+
+        cards.push(`
+          <div class="jurusan-card rounded-xl p-4 mb-3.5">
+            <h3 class="text-base font-bold text-[#628ECB] mb-2">${formatInline(current.judul)}</h3>
+            ${alasanHtml}
+            ${profesiHtml}
+          </div>
+        `);
+        current = null;
+      }
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) continue;
+
+        const judulMatch =
+          line.match(/^#{2,3}\s*(\d+[\.\)]\s*.+)$/) ||
+          line.match(/^\*\*(\d+[\.\)]\s*[^*]+)\*\*:?\s*$/) ||
+          line.match(/^(\d+[\.\)]\s+[A-Za-zÀ-ÿ].{1,80})$/);
+
+        if (judulMatch) {
+          pushCurrent();
+          current = {
+            judul: judulMatch[1].replace(/\*\*/g, "").trim(),
+            alasan: "",
+            profesi: "",
+            mode: ""
+          };
+          continue;
+        }
+
+        if (/^(\*\*)?(Catatan|Kesimpulan|Penutup)(\*\*)?\s*:/i.test(line)) {
+          pushCurrent();
+          catatanText = line.replace(/^\*\*|\*\*$/g, "").replace(/^Catatan\s*:/i, "").trim();
+          continue;
+        }
+
+        if (current) {
+          if (/^(\*\*)?(Alasan cocok|Kenapa kamu cocok di jurusan ini)(\*\*)?\s*:/i.test(line)) {
+            current.mode = "alasan";
+            current.alasan = line.replace(/^(\*\*)?(Alasan cocok|Kenapa kamu cocok di jurusan ini)(\*\*)?\s*:\s*/i, "").trim();
+          } else if (/^(\*\*)?(Profesi yang bisa didapat|Pekerjaan yang bisa kamu lakukan nanti|Pekerjaan yang bisa kamu lakukan)(\*\*)?\s*:/i.test(line)) {
+            current.mode = "profesi";
+            current.profesi = line.replace(/^(\*\*)?(Profesi yang bisa didapat|Pekerjaan yang bisa kamu lakukan nanti|Pekerjaan yang bisa kamu lakukan)(\*\*)?\s*:\s*/i, "").trim();
+          } else if (/^[\*-•]\s+/.test(line)) {
+            const item = line.replace(/^[\*-•]\s+/, "").trim();
+            if (current.mode === "profesi") {
+              current.profesi = current.profesi ? `${current.profesi}, ${item}` : item;
+            } else {
+              current.alasan = current.alasan ? `${current.alasan} ${item}` : item;
+            }
+          } else {
+            if (current.mode === "profesi") {
+              current.profesi = current.profesi ? `${current.profesi} ${line}` : line;
+            } else {
+              current.mode = "alasan";
+              current.alasan = current.alasan ? `${current.alasan} ${line}` : line;
+            }
+          }
+        } else if (!catatanText) {
+          catatanText = line.replace(/^Catatan\s*:/i, "").trim();
+        }
+      }
+
+      pushCurrent();
+
+      const footerCatatan = `
+        <p class="text-xs text-[#628ECB] mt-3 pt-1">
+          <span class="font-semibold text-[#395886]">Catatan:</span> ${escapeHtml(catatanText || "Ini saran awal yang seru buat kamu obrolin bareng Guru BK dan orang tua sebelum mantap milih!")}
+        </p>
+      `;
+
+      return headerBanner + cards.join("") + footerCatatan;
+    }
+
+    async function prosesRekomendasi(e) {
+      e.preventDefault();
+
+      const nama = document.getElementById("namaInput").value.trim();
+      const kelas = document.getElementById("kelasInput").value;
+      const minat = document.getElementById("minatInput").value.trim();
+      const submitBtn = document.getElementById("submitBtn");
+
+      document.getElementById("awalBox").classList.add("hidden");
+      document.getElementById("hasilBox").classList.add("hidden");
+      document.getElementById("loadingBox").classList.remove("hidden");
+      submitBtn.disabled = true;
+
+      try {
+        const response = await fetch("/api/rekomendasi", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ nama, kelas, minat })
+        });
+
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.error || "Gagal mengambil rekomendasi.");
+        }
+
+        const hasilBox = document.getElementById("hasilBox");
+        hasilBox.innerHTML = formatMarkdown(data.jawaban || "", { nama, kelas, minat });
+
+        document.getElementById("loadingBox").classList.add("hidden");
+        hasilBox.classList.remove("hidden");
+        hasilBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } catch (err) {
+        document.getElementById("loadingBox").classList.add("hidden");
+        document.getElementById("awalBox").classList.remove("hidden");
+        alert("Terjadi kendala: " + err.message);
+      } finally {
+        submitBtn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>

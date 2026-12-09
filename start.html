@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyZen - Onboarding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="start.css" />
+</head>
+<body>
+  <div class="phone-frame">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+
+    <!-- Header Logo -->
+    <header class="app-header">
+      <div class="logo-icon">
+        <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
+          <circle cx="14" cy="16" r="8.5" stroke="#395886" stroke-width="1.8" />
+          <ellipse cx="14" cy="16" rx="4" ry="8.5" stroke="#638ECB" stroke-width="1.5" />
+          <path d="M6 16H22" stroke="#638ECB" stroke-width="1.5" />
+          <path d="M14 3L4 7.5L14 12L24 7.5L14 3Z" fill="#395886" />
+          <path d="M22.5 8.2V12.5" stroke="#638ECB" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      </div>
+      <span class="logo-text">Future Map</span>
+    </header>
+
+    <!-- Ilustrasi Dua Robot: Lulusan & Dokter -->
+    <main class="illustration-wrapper">
+      <svg class="robots-illustration" viewBox="0 0 420 295" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="whiteBody" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="65%" stop-color="#F0F3FA" />
+            <stop offset="100%" stop-color="#D5DEEF" />
+          </linearGradient>
+          <linearGradient id="blueAccent" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#B1C9EF" />
+            <stop offset="50%" stop-color="#8AAEE0" />
+            <stop offset="100%" stop-color="#638ECB" />
+          </linearGradient>
+          <linearGradient id="screenDark" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#223554" />
+            <stop offset="100%" stop-color="#131E30" />
+          </linearGradient>
+          <linearGradient id="capDark" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#395886" />
+            <stop offset="100%" stop-color="#1E2F4A" />
+          </linearGradient>
+          <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFE07D" />
+            <stop offset="55%" stop-color="#F5B83D" />
+            <stop offset="100%" stop-color="#D18E19" />
+          </linearGradient>
+          <linearGradient id="coatGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="100%" stop-color="#D5DEEF" />
+          </linearGradient>
+          <filter id="eyeGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="2.2" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#395886" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#395886" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <!-- Bayangan Lantai -->
+        <ellipse cx="115" cy="276" rx="58" ry="10" fill="url(#floorShadow)" />
+        <ellipse cx="305" cy="276" rx="58" ry="10" fill="url(#floorShadow)" />
+
+        <!-- ==================== ROBOT 1: LULUSAN (KIRI) ==================== -->
+        <g class="robot-left">
+          <rect x="44" y="62" width="11" height="32" rx="5.5" transform="rotate(-12 44 62)" fill="url(#blueAccent)" />
+          <rect x="174" y="62" width="11" height="32" rx="5.5" transform="rotate(12 174 62)" fill="url(#blueAccent)" />
+          <rect x="46" y="96" width="12" height="28" rx="6" fill="url(#blueAccent)" />
+          <rect x="171" y="96" width="12" height="28" rx="6" fill="url(#blueAccent)" />
+
+          <path d="M72 174H156V214C156 239 137 256 114 256C91 256 72 239 72 214V174Z" fill="url(#whiteBody)" />
+          <path d="M70 174C70 164 88 158 114 158C140 158 158 164 158 174V198C142 194 128 194 114 198C100 194 86 194 70 198V174Z" fill="url(#blueAccent)" />
+
+          <rect x="44" y="138" width="24" height="48" rx="12" transform="rotate(-32 44 138)" fill="url(#whiteBody)" />
+          <path d="M55 162C63 158 72 162 76 170L68 184C58 182 52 174 55 162Z" fill="url(#blueAccent)" />
+
+          <rect x="155" y="166" width="23" height="50" rx="11.5" transform="rotate(-10 155 166)" fill="url(#whiteBody)" />
+          <path d="M153 165C166 164 176 170 178 182L156 186V165Z" fill="url(#blueAccent)" />
+
+          <!-- Selempang Wisuda -->
+          <path d="M77 166L146 218L136 229L68 176L77 166Z" fill="url(#capDark)" stroke="#F5B83D" stroke-width="2" />
+          <path d="M148 166L82 218L92 229L156 176L148 166Z" fill="url(#capDark)" stroke="#F5B83D" stroke-width="2" />
+
+          <!-- Pita & Medali Bintang -->
+          <path d="M105 206L98 234L107 229L114 235V206H105Z" fill="url(#capDark)" stroke="#F5B83D" stroke-width="1.5" />
+          <path d="M123 206L130 234L121 229L114 235V206H123Z" fill="url(#capDark)" stroke="#F5B83D" stroke-width="1.5" />
+          <circle cx="114" cy="204" r="14" fill="url(#goldGrad)" stroke="#395886" stroke-width="1.5" />
+          <circle cx="114" cy="204" r="10" fill="none" stroke="#FFF3C4" stroke-width="1.2" />
+          <polygon points="114,197 116.2,201.5 121,202.2 117.5,205.6 118.3,210.4 114,208.1 109.7,210.4 110.5,205.6 107,202.2 111.8,201.5" fill="#FFF7D6" />
+
+          <!-- Gulungan Ijazah Emas -->
+          <g transform="rotate(-38 48 134)">
+            <rect x="14" y="122" width="76" height="22" rx="11" fill="url(#goldGrad)" />
+            <ellipse cx="88" cy="133" rx="4" ry="10" fill="#B8770E" />
+            <path d="M46 142L41 158L48 154L53 159L54 142H46Z" fill="#D94E4E" />
+            <rect x="45" y="121" width="10" height="24" rx="2" fill="#D94E4E" />
+            <circle cx="50" cy="133" r="8.5" fill="url(#goldGrad)" stroke="#9E6308" stroke-width="1.2" />
+            <polygon points="50,128 51.5,131 54.8,131.5 52.4,133.8 53,137 50,135.5 47,137 47.6,133.8 45.2,131.5 48.5,131" fill="#FFF7D6" />
+          </g>
+
+          <!-- Kepala Robot -->
+          <rect x="56" y="64" width="116" height="90" rx="42" fill="url(#whiteBody)" />
+          <rect x="69" y="80" width="90" height="58" rx="22" fill="url(#screenDark)" />
+          <path d="M77 93V88H82" stroke="#8AAEE0" stroke-width="2" stroke-linecap="round" />
+          <path d="M151 93V88H146" stroke="#8AAEE0" stroke-width="2" stroke-linecap="round" />
+          <path d="M77 125V130H82" stroke="#8AAEE0" stroke-width="2" stroke-linecap="round" />
+          <path d="M151 125V130H146" stroke="#8AAEE0" stroke-width="2" stroke-linecap="round" />
+          <circle cx="97" cy="109" r="11" fill="#9CEBFF" filter="url(#eyeGlow)" />
+          <circle cx="131" cy="109" r="11" fill="#9CEBFF" filter="url(#eyeGlow)" />
+
+          <!-- Topi Wisuda -->
+          <g transform="rotate(4 114 55)">
+            <path d="M82 54V72C82 78 96 82 114 82C132 82 146 78 146 72V54H82Z" fill="url(#capDark)" />
+            <polygon points="114,24 52,47 114,68 176,47" fill="url(#capDark)" />
+            <line x1="114" y1="45" x2="156" y2="57" stroke="#F5B83D" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="156" y1="57" x2="156" y2="82" stroke="#F5B83D" stroke-width="2.5" stroke-linecap="round" />
+            <circle cx="156" cy="83" r="3.5" fill="#F5B83D" />
+            <path d="M153 85L151 95H161L159 85H153Z" fill="#2A4266" />
+          </g>
+        </g>
+
+        <!-- ==================== ROBOT 2: DOKTER (KANAN) ==================== -->
+        <g class="robot-right">
+          <rect x="234" y="64" width="11" height="32" rx="5.5" transform="rotate(-12 234 64)" fill="url(#blueAccent)" />
+          <rect x="364" y="64" width="11" height="32" rx="5.5" transform="rotate(12 364 64)" fill="url(#blueAccent)" />
+          <rect x="236" y="98" width="12" height="28" rx="6" fill="url(#blueAccent)" />
+          <rect x="361" y="98" width="12" height="28" rx="6" fill="url(#blueAccent)" />
+
+          <path d="M264 176H346V218C346 241 328 256 305 256C282 256 264 241 264 218V176Z" fill="url(#whiteBody)" />
+          <rect x="282" y="160" width="46" height="72" rx="16" fill="url(#blueAccent)" />
+          <circle cx="305" cy="188" r="11" fill="#B6F2FF" stroke="#638ECB" stroke-width="2" filter="url(#eyeGlow)" />
+
+          <rect x="228" y="142" width="23" height="48" rx="11.5" transform="rotate(-35 228 142)" fill="url(#whiteBody)" />
+          <rect x="348" y="168" width="23" height="50" rx="11.5" transform="rotate(-10 348 168)" fill="url(#whiteBody)" />
+
+          <!-- Jas Dokter Putih -->
+          <path d="M262 162H286L294 236H256L262 162Z" fill="url(#coatGrad)" stroke="#D5DEEF" stroke-width="1.5" />
+          <path d="M348 162H324L316 236H354L348 162Z" fill="url(#coatGrad)" stroke="#D5DEEF" stroke-width="1.5" />
+          <path d="M242 164L266 160L270 192L245 196L242 164Z" fill="url(#coatGrad)" stroke="#D5DEEF" stroke-width="1.2" />
+          <path d="M344 160L368 166L365 196L342 192L344 160Z" fill="url(#coatGrad)" stroke="#D5DEEF" stroke-width="1.2" />
+          <polygon points="286,160 274,178 289,188" fill="#F0F3FA" stroke="#B1C9EF" stroke-width="1.2" />
+          <polygon points="324,160 336,178 321,188" fill="#F0F3FA" stroke="#B1C9EF" stroke-width="1.2" />
+          <rect x="264" y="206" width="20" height="20" rx="4" fill="none" stroke="#B1C9EF" stroke-width="1.4" />
+          <rect x="326" y="206" width="20" height="20" rx="4" fill="none" stroke="#B1C9EF" stroke-width="1.4" />
+
+          <!-- Stetoskop -->
+          <path d="M284 160C276 175 276 196 276 208" stroke="#395886" stroke-width="3.5" stroke-linecap="round" />
+          <path d="M269 208C269 216 283 216 283 208" stroke="#395886" stroke-width="3" stroke-linecap="round" />
+          <circle cx="269" cy="207" r="2.5" fill="#8AAEE0" />
+          <circle cx="283" cy="207" r="2.5" fill="#8AAEE0" />
+
+          <path d="M326 160C334 176 334 195 334 208" stroke="#395886" stroke-width="3.5" stroke-linecap="round" />
+          <circle cx="334" cy="212" r="9" fill="#D5DEEF" stroke="#395886" stroke-width="2.5" />
+          <circle cx="334" cy="212" r="4" fill="#638ECB" />
+
+          <!-- Kepala Robot -->
+          <rect x="246" y="66" width="116" height="90" rx="42" fill="url(#whiteBody)" />
+          <rect x="259" y="82" width="90" height="58" rx="22" fill="url(#screenDark)" />
+          <path d="M267 95V90H272" stroke="#8AAEE0" stroke-width="2" stroke-linecap="round" />
+          <path d="M341 95V90H336" stroke="#8AAEE0" stroke-width="2" stroke-linecap="round" />
+          <path d="M267 127V132H272" stroke="#8AAEE0" stroke-width="2" stroke-linecap="round" />
+          <path d="M341 127V132H336" stroke="#8AAEE0" stroke-width="2" stroke-linecap="round" />
+          <circle cx="287" cy="111" r="11" fill="#9CEBFF" filter="url(#eyeGlow)" />
+          <circle cx="321" cy="111" r="11" fill="#9CEBFF" filter="url(#eyeGlow)" />
+        </g>
+      </svg>
+    </main>
+
+    <!-- Konten Teks -->
+    <section class="content-section">
+      <h1 class="main-title">Rekomendasi Jurusan &amp; Profesi<br />MAN 3 Sleman</h1>
+      <p class="subtitle">
+     Let's find out which major and carrer suits you best!<br />
+      </p>
+    </section>
+
+    <!-- Tombol Start -->
+    <footer class="action-footer">
+      <button class="btn-start" onclick="handleStart()">
+        <span>Start</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    function handleStart() {
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>
