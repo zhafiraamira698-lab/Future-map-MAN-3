@@ -9,7 +9,8 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { nama, kelas, minat } = req.body || {};
+    const body = typeof req.body === "string" ? JSON.parse(req.body) : (req.body || {});
+    const { nama, kelas, minat } = body;
 
     if (!nama || !kelas || !minat) {
       return res.status(400).json({ error: "Data profil belum lengkap." });
@@ -59,7 +60,16 @@ Catatan: Ini saran awal yang seru buat kamu diskusikan bareng Guru BK dan orang 
       })
     });
 
-    const groqData = await groqRes.json();
+    const rawText = await groqRes.text();
+    let groqData;
+    try {
+      groqData = JSON.parse(rawText);
+    } catch {
+      return res.status(502).json({
+        error: `Respons dari Groq bukan JSON valid: ${rawText.slice(0, 120)}`
+      });
+    }
+
     if (!groqRes.ok) {
       return res.status(groqRes.status).json({
         error: groqData.error?.message || "Gagal mengambil jawaban dari Groq."
